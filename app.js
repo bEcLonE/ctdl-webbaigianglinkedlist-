@@ -35,7 +35,7 @@ const concepts = '<section class="hero">' +
   '<span class="visual-node"><small>_pTail</small>7<b>●</b></span><span class="visual-line">→</span>' +
   '<span class="visual-null">NULL</span></div></section>' +
   '<section class="panel"><h2>Khái niệm danh sách</h2><div class="grid">' +
-  '<article><h3>Danh sách</h3><p>Một dãy hữu hạn các phần tử cùng kiểu, được sắp theo thứ tự vị trí. Ví dụ <code>(4, 15, 7)</code>.</p></article>' +
+  '<article><h3>Danh sách</h3><p>Một dãy hữu hạn các phần tử cùng kiểu, được sắp theo thứ tự tuyến tính theo vị trí. Ví dụ <code>(4, 15, 7)</code>.</p></article>' +
   '<article><h3>Chiều dài</h3><p>Số phần tử hiện có trong danh sách. Danh sách <code>(4, 15, 7)</code> có chiều dài 3.</p></article>' +
   '<article><h3>Danh sách rỗng</h3><p>Danh sách không có phần tử nào, ký hiệu <code>()</code>, có chiều dài 0.</p></article>' +
   '</div></section>';
@@ -46,12 +46,13 @@ const classification = '<div class="page-intro"><p class="kicker">Nền tảng</
   '<tr><th scope="row">Danh sách đặc</th><td>Các phần tử nằm liền nhau trong một mảng. Có thể truy cập theo chỉ số.</td><td><code>A[0], A[1], A[2]</code></td></tr>' +
   '<tr><th scope="row">Danh sách liên kết đơn</th><td>Mỗi node chứa dữ liệu và một con trỏ đến node kế tiếp.</td><td><code>4 → 15 → 7 → NULL</code></td></tr>' +
   '<tr><th scope="row">Danh sách liên kết đôi</th><td>Mỗi node có liên kết đến node trước và node sau.</td><td><code>4 ⇄ 15 ⇄ 7</code></td></tr>' +
-  '</tbody></table></div><p class="note">Phần thực hành bắt đầu với thao tác duyệt trên danh sách liên kết đơn.</p></section>' +
+  '</tbody></table></div></section>' +
   '<section class="panel"><h2>Cách đọc sơ đồ liên kết đơn</h2><div class="grid">' +
   '<article><h3>Node</h3><p><code>_data</code> chứa giá trị. <code>_pNext</code> trỏ tới node kế tiếp hoặc <code>NULL</code> ở node cuối.</p></article>' +
   '<article><h3>Hai đầu danh sách</h3><p><code>_pHead</code> trỏ tới node đầu. <code>_pTail</code> trỏ tới node cuối. Danh sách rỗng có cả hai bằng <code>NULL</code>.</p></article>' +
   '<article><h3>Số phần tử</h3><p><code>_iSize</code> được cập nhật khi thêm hoặc xóa node.</p></article></div>' +
-  '<p class="source">Giáo trình Cấu trúc dữ liệu, mục 3.4.1, trang 60–63.</p></section>';
+  '<p class="source">Giáo trình Cấu trúc dữ liệu, mục 3.4.1, trang 60–63.</p></section>' +
+  codePanel(cppBase, "Code C++ · Node và LinkedList");
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
