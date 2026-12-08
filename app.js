@@ -154,8 +154,8 @@ function render(moveFocus = false) {
   const previous = order[index - 1];
   const next = order[index + 1];
   main.insertAdjacentHTML("beforeend", '<nav class="section-nav" aria-label="Chuyển bài"><div>' +
-    (previous ? '<a href="#' + previous + '">Trước · ' + titleOf(previous) + '</a>' : '') +
-    '</div><div>' + (next ? '<a class="primary" href="#' + next + '">Tiếp · ' + titleOf(next) + '</a>' : '') + '</div></nav>');
+    (previous ? '<a href="#' + previous + '">← Trước ' + titleOf(previous) + '</a>' : '') +
+    '</div><div>' + (next ? '<a class="primary" href="#' + next + '">Tiếp ' + titleOf(next) + ' →</a>' : '') + '</div></nav>');
   if (lesson) setupDemo(id, lesson);
   const copy = document.getElementById("copy");
   const version = document.getElementById("code-version");
