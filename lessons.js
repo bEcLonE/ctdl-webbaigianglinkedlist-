@@ -152,7 +152,7 @@ const lessons = {
         }
       ],
       [
-        "Cho _pNext của đuôi cũ trỏ đến pAdd.",
+        "Cho _pTail->_pNext trỏ đến pAdd.",
         [
           4,
           15,
@@ -190,7 +190,7 @@ const lessons = {
     "intro": "Chèn node mới ngay sau <code>node</code> đã biết. Muốn chèn vào vị trí thứ ba, trước hết tìm node ở vị trí thứ hai.",
     "steps": [
       "Cho <code>pAdd->_pNext = node->_pNext</code> để giữ liên kết tới phần đuôi phía sau.",
-      "Cho <code>node->_pNext = pAdd</code>. Nếu <code>node</code> là đuôi cũ, cập nhật <code>_pTail</code> rồi tăng <code>_iSize</code>.",
+      "Cho <code>node->_pNext = pAdd</code>. Nếu <code>node == _pTail</code>, cập nhật <code>_pTail</code> rồi tăng <code>_iSize</code>.",
       "Nếu <code>node == NULL</code>, gọi <code>addHead(data)</code> để chèn đầu."
     ],
     "cpp": "template <class DataType>\nvoid LinkedList<DataType>::addAfter(Node<DataType>* node, DataType data)\n{\n    if (node != NULL)\n    {\n        Node<DataType>* pAdd = new Node<DataType>(data);\n        pAdd->_pNext = node->_pNext;\n        node->_pNext = pAdd;\n        if (node == _pTail)\n            _pTail = pAdd;\n        _iSize++;\n    }\n    else\n    {\n        addHead(data);\n    }\n}",
@@ -408,16 +408,16 @@ const lessons = {
     "title": "Xóa phần tử cuối",
     "method": "removeTail()",
     "pages": "mục 3.4.2.4, trang 71",
-    "intro": "Dùng <code>searchPre(_pTail)</code> để tìm đuôi mới trước khi giải phóng đuôi cũ.",
+    "intro": "Dùng <code>searchPre(_pTail)</code> để tìm node đứng trước <code>_pTail</code>, sau đó giải phóng node được giữ trong <code>pTemp</code>.",
     "steps": [
-      "Nếu danh sách rỗng, kết thúc. Nếu có phần tử, giữ đuôi cũ trong <code>pTemp</code>.",
+      "Nếu danh sách rỗng, kết thúc. Nếu có phần tử, giữ địa chỉ <code>_pTail</code> trong <code>pTemp</code>.",
       "Gán <code>_pTail = searchPre(_pTail)</code> rồi gọi <code>delete pTemp</code>.",
       "Nếu còn đuôi mới thì đặt <code>_pTail->_pNext = NULL</code>. Nếu đuôi mới là <code>NULL</code>, đặt cả <code>_pHead = NULL</code>. Giảm <code>_iSize</code>."
     ],
     "cpp": "template <class DataType>\nvoid LinkedList<DataType>::removeTail()\n{\n    if (_pHead == NULL)\n        return;\n    Node<DataType>* pTemp = _pTail;\n    _pTail = searchPre(_pTail);\n    delete pTemp;\n    if (_pTail != NULL)\n        _pTail->_pNext = NULL;\n    else\n        _pHead = NULL;\n    _iSize--;\n}",
     "frames": [
       [
-        "Giữ địa chỉ đuôi cũ (7) trong pTemp.",
+        "Giữ địa chỉ _pTail (node 7) trong pTemp.",
         [
           4,
           15,

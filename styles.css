@@ -62,8 +62,28 @@ h1 {font-size:clamp(2.15rem,4.2vw,4.3rem);line-height:1.04;letter-spacing:-.045e
 .theory li::marker {font-weight:750;color:var(--accent)}
 code {font: .94em var(--mono);background:#eeedf9;color:#3c2e9e;padding:.12em .3em;border-radius:4px}
 .note {margin:13px 0 0;background:#f0edff;color:#382c86;border-left:3px solid #6c5de1;padding:9px 12px;border-radius:0 7px 7px 0;font-size:.94rem}
-.demo-body {background:#111d36;border-radius:11px;overflow:hidden;display:grid;place-items:center;min-height:100px}
-.demo-body img {width:100%;max-width:1000px;height:auto;display:block}
+.demo-body {background:#111d36;border-radius:11px;color:#eef3ff;padding:24px;min-height:245px}
+.diagram-step {font-size:1.03rem;font-weight:650;min-height:2.5em;margin:0 0 16px}
+.diagram-scroll {overflow-x:auto;padding-bottom:5px}
+.diagram-chain {display:flex;align-items:center;gap:9px;width:max-content;min-height:105px}
+.diagram-node-wrap {display:flex;flex-direction:column;align-items:center;gap:5px;min-width:90px}
+.diagram-labels {display:flex;justify-content:center;gap:5px;min-height:22px;color:#c6bcff;font:700 .76rem var(--mono)}
+.diagram-labels span {background:#292b60;border-radius:4px;padding:3px 5px;white-space:nowrap}
+.diagram-labels.marker {color:#73eee2}
+.diagram-labels.marker span {background:#174951}
+.diagram-node {display:flex;border:2px solid #aba4ff;border-radius:9px;overflow:hidden;font:700 1.4rem var(--mono);height:53px}
+.diagram-node strong {display:grid;place-items:center;min-width:59px;padding:0 8px}
+.diagram-node > span {display:grid;place-items:center;border-left:1px solid #aba4ff;min-width:27px;color:#8be7e0;font-size:1rem}
+.diagram-arrow {font:700 1.5rem var(--mono);color:#a9bce2}
+.diagram-null {font:700 .9rem var(--mono);color:#ccd8f5;white-space:nowrap}
+.diagram-null small {display:block;color:#73eee2;margin-top:6px}
+.diagram-detached {display:flex;align-items:center;gap:12px;color:#8be7e0;font:700 .82rem var(--mono);margin:10px 0}
+.diagram-detached .diagram-node-wrap {min-width:90px}
+.diagram-detached .diagram-labels:first-child {display:none}
+.diagram-detached .diagram-node {border-color:#79e9dc}
+.diagram-detached.removing {color:#f4bdbe}
+.diagram-detached.removing .diagram-node {border-color:#f4bdbe}
+.diagram-result {border-top:1px solid #384769;color:#8be7e0;font:700 .93rem var(--mono);padding-top:12px;margin:16px 0 0;white-space:pre-wrap}
 .demo-tools,.code-bar,.section-nav {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .demo-tools {margin-top:14px}
 .action,.section-nav a,.menu-toggle {display:inline-block;border:1px solid #d3d9ed;background:white;color:#332789;padding:8px 12px;border-radius:7px;text-decoration:none;font-weight:680;font-size:.89rem}
